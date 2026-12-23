@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Printer, Sun, X } from 'lucide-react';
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from './BrandIcons';
 import {
   ACHIEVEMENTS,
   EDUCATION,
@@ -57,24 +58,42 @@ export function ResumeDocument({ tone }: ResumeDocumentProps) {
           {PROFILE.socials.linkedin && (
             <>
               <span aria-hidden="true">|</span>
-              <a href={PROFILE.socials.linkedin} target="_blank" rel="noreferrer" className={linkClass}>
-                LinkedIn
+              <a
+                href={PROFILE.socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1 ${linkClass}`}
+              >
+                <LinkedInIcon className="h-[11px] w-[11px]" />
+                <span>LinkedIn</span>
               </a>
             </>
           )}
           {PROFILE.socials.github && (
             <>
               <span aria-hidden="true">|</span>
-              <a href={PROFILE.socials.github} target="_blank" rel="noreferrer" className={linkClass}>
-                GitHub
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1 ${linkClass}`}
+              >
+                <GitHubIcon className="h-[11px] w-[11px]" />
+                <span>GitHub</span>
               </a>
             </>
           )}
           {PROFILE.socials.leetcode && (
             <>
               <span aria-hidden="true">|</span>
-              <a href={PROFILE.socials.leetcode} target="_blank" rel="noreferrer" className={linkClass}>
-                LeetCode
+              <a
+                href={PROFILE.socials.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1 ${linkClass}`}
+              >
+                <LeetCodeIcon className="h-[11px] w-[11px]" />
+                <span>LeetCode</span>
               </a>
             </>
           )}

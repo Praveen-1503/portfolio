@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from '../components/BrandIcons';
 import { PROFILE } from '../data/profile';
 
 export function ContactPage() {
@@ -16,9 +17,9 @@ export function ContactPage() {
   };
 
   const socialLinks = [
-    { label: 'LinkedIn', href: PROFILE.socials.linkedin },
-    { label: 'GitHub', href: PROFILE.socials.github },
-    { label: 'LeetCode', href: PROFILE.socials.leetcode },
+    { label: 'LinkedIn', href: PROFILE.socials.linkedin, Icon: LinkedInIcon },
+    { label: 'GitHub', href: PROFILE.socials.github, Icon: GitHubIcon },
+    { label: 'LeetCode', href: PROFILE.socials.leetcode, Icon: LeetCodeIcon },
   ].filter((item) => Boolean(item.href));
 
   return (
@@ -67,17 +68,18 @@ export function ContactPage() {
       </div>
 
       {socialLinks.length > 0 && (
-        <div className="animate-rise-delay-3 mt-12 flex flex-wrap items-center justify-center gap-6 text-[13px] text-[#8a8a86]">
-          {socialLinks.map((social) => (
+        <div className="animate-rise-delay-3 mt-12 flex flex-wrap items-center justify-center gap-4 text-[13px] text-[#9b9b95]">
+          {socialLinks.map(({ label, href, Icon }) => (
             <a
-              key={social.label}
-              href={social.href}
+              key={label}
+              href={href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#f4f4f2]"
+              className="group inline-flex items-center gap-2 rounded-[10px] border border-white/[0.09] bg-[#0e0e0e] px-4 py-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.22] hover:bg-[#151515] hover:text-[#f4f4f2]"
             >
-              {social.label}
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <Icon className="h-[15px] w-[15px] text-[#b4b4ae] transition-colors group-hover:text-[#d4eec4]" />
+              <span>{label}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#6d6d68] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d4eec4]" />
             </a>
           ))}
         </div>

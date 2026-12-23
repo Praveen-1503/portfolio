@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { GitHubIcon, LeetCodeIcon } from './components/BrandIcons';
 import { CustomCursor } from './components/CustomCursor';
 import { FloatingNav, type PageId } from './components/FloatingNav';
 import { ProjectDrawer } from './components/ProjectDrawer';
@@ -87,9 +88,35 @@ export default function App() {
 
         {/* Quiet shared footer */}
         <footer className="mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3 border-t border-white/[0.07] px-5 py-7 text-[12px] text-[#5e5e59] sm:flex-row sm:px-8">
-          <span>
-            © {new Date().getFullYear()} {PROFILE.name}
-          </span>
+          <div className="flex items-center gap-3">
+            <span>
+              © {new Date().getFullYear()} {PROFILE.name}
+            </span>
+            {PROFILE.socials.github && (
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                className="text-[#6e6e68] transition-colors hover:text-[#d4eec4]"
+              >
+                <GitHubIcon className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {PROFILE.socials.leetcode && (
+              <a
+                href={PROFILE.socials.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LeetCode"
+                title="LeetCode"
+                className="text-[#6e6e68] transition-colors hover:text-[#d4eec4]"
+              >
+                <LeetCodeIcon className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
           <div className="flex items-center gap-5">
             {VALID_PAGES.filter((p) => p !== activePage).map((p) => (
               <button
