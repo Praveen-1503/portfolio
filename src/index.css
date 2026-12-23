@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --surface: #0b0b0b;
+  --surface-elevated: #141414;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f4f4f2;
+  --text-muted: #8a8a86;
+  --text-dim: #5c5c58;
+  --accent: #d4eec4;
+  --accent-glow: rgba(212, 238, 196, 0.24);
+  --accent-text: #0a0d08;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    outline-color: var(--accent);
+  }
+}
+
+.font-serif-display {
+  font-family: "Instrument Serif", "Newsreader", Georgia, serif;
+}
+
+.font-serif-resume {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Edge-faded capsule strip mirroring the reference minimalism */
+@utility edge-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+/* Soft bottom fade on the subtle hero anchor graphic */
+.bottom-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+}
+
+/* Primary sage CTA soft aura */
+.cta-sage {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 38px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    background-color 200ms ease;
+}
+
+.cta-sage:hover {
+  background-color: #dff4d2;
+  box-shadow: 0 0 48px rgba(212, 238, 196, 0.36), 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  transform: translateY(-1.5px);
+}
+
+.cta-sage:active {
+  transform: translateY(0);
+}
+
+/* Restrained scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* Seamless infinite horizontal skills marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Entrance & route-transition keyframes */
+@keyframes subtleRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentlePulseDot {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes caretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caretBlink 1.05s steps(1, end) infinite;
+}
+
+/* Click ripple spawned concentrically from CustomCursor */
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.cursor-ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 238, 196, 0.55);
+  pointer-events: none;
+  animation: cursorRipple 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle architectural side-margin drafting dots (masked cleanly away from center content) */
+.side-dots-left,
+.side-dots-right {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.side-dots-left {
+  -webkit-mask-image: radial-gradient(ellipse at 0% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 0% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+}
+
+.side-dots-right {
+  -webkit-mask-image: radial-gradient(ellipse at 100% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 100% 50%, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
+}
+
+/* Slow ambient light traces drifting along the left & right vertical rails */
+@keyframes railDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes railUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-340%);
+    opacity: 0;
+  }
+}
+
+.animate-rail-down {
+  animation: railDown 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-rail-up {
+  animation: railUp 6.5s cubic-bezier(0.4, 0, 0.2, 1) 1.6s infinite;
+}
+
+/* Hide default OS pointer only when custom desktop cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor [role="tab"] {
+    cursor: none !important;
+  }
+}
+
+.animate-rise {
+  animation: subtleRise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: subtleRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.animate-rise-delay-2 {
+  animation: subtleRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+}
+
+.animate-rise-delay-3 {
+  animation: subtleRise 850ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-dot {
+  animation: gentlePulseDot 2.8s ease-in-out infinite;
+}
+
+.animate-soft-float {
+  animation: softFloat 6.5s ease-in-out infinite;
+}
+
+/* Scroll-reveal utility controlled by Reveal.tsx */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-rise,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2,
+  .animate-rise-delay-3,
+  .animate-page-enter,
+  .animate-modal-reveal,
+  .animate-pulse-dot,
+  .animate-soft-float,
+  .animate-caret,
+  .animate-rail-down,
+  .animate-rail-up {
+    animation: none !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Clean print stylesheet so "Print / Save PDF" produces an exact 1-page resume */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0.45in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
