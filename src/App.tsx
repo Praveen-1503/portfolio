@@ -5,6 +5,7 @@ import { FloatingNav, type PageId } from './components/FloatingNav';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { ResumeDocument } from './components/ResumeViewer';
 import { SideRails } from './components/SideRails';
+import { SnowCanvas } from './components/SnowCanvas';
 import { PROFILE, type ProjectItem } from './data/profile';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -90,6 +91,7 @@ export default function App() {
     <>
       <div className="no-print flex min-h-screen flex-col bg-black text-[#f4f4f2]">
         <CustomCursor />
+        <SnowCanvas />
         <SideRails activePage={activePage} />
         {/* Hairline scroll-progress indicator */}
         <div
@@ -102,7 +104,7 @@ export default function App() {
 
         <main
           key={displayedPage}
-          className={`flex-1 ${
+          className={`relative z-10 flex-1 ${
             transitionStage === 'exit' ? 'animate-page-exit' : 'animate-page-enter'
           }`}
         >
@@ -116,7 +118,7 @@ export default function App() {
         </main>
 
         {/* Quiet shared footer with mobile bottom-nav clearance */}
-        <footer className="mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3 border-t border-white/[0.07] px-5 pt-7 pb-28 text-[12px] text-[#5e5e59] sm:flex-row sm:px-8 sm:pb-7">
+        <footer className="relative z-10 mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3 border-t border-white/[0.07] px-5 pt-7 pb-28 text-[12px] text-[#5e5e59] sm:flex-row sm:px-8 sm:pb-7">
           <div className="flex items-center gap-3">
             <span>
               © {new Date().getFullYear()} {PROFILE.name}

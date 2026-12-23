@@ -35,7 +35,7 @@ export function SideRails({ activePage }: { activePage: PageId }) {
   }, []);
 
   return (
-    <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 z-10 hidden lg:block">
+    <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 z-[2] hidden lg:block">
       {/* Subtle fading drafting dot texture strictly along outer left & right margins */}
       <div className="side-dots-left fixed inset-y-0 left-0 w-[22vw] max-w-[300px]" />
       <div className="side-dots-right fixed inset-y-0 right-0 w-[22vw] max-w-[300px]" />
