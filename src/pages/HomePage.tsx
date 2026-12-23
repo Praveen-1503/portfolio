@@ -42,28 +42,53 @@ const EXPLORE_LINKS: { page: PageId; index: string; title: string; detail: strin
 export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
   return (
     <div>
-      {/* Calm pitch-black hero matching the reference minimalism */}
-      <section className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-x-clip px-5 pt-32 sm:px-8 sm:pt-40">
-        <div className="mx-auto flex w-full max-w-[780px] flex-1 flex-col items-center justify-center text-center">
+      {/* Calm pitch-black hero with editorial layered B&W portrait */}
+      <section className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-x-clip px-5 pt-12 sm:px-8 sm:pt-32">
+        <div className="mx-auto flex w-full max-w-[920px] flex-1 flex-col items-center justify-center text-center">
           {/* Moving horizontal skills marquee inside edge-faded capsule strip */}
           <SkillsMarquee skills={PROFILE.focusTags} />
 
-          {/* Two-line high-contrast editorial serif display headline */}
-          <h1 className="font-serif-display animate-rise-delay-1 text-[46px] leading-[1.02] font-normal tracking-[-0.02em] sm:text-[82px] lg:text-[96px]">
-            <span className="block text-[#80807b]">{PROFILE.headlineLine1}</span>
-            <span className="block whitespace-nowrap text-[#f4f4f2]">
+          {/* 3-layer magazine sandwich: Back serif name → B&W cutout → Front typewriter */}
+          <div className="relative mx-auto mt-1 flex w-full max-w-[780px] flex-col items-center">
+            {/* Soft backlight halo so hair & dark shoulders separate gracefully from #000 */}
+            <div
+              aria-hidden="true"
+              className="portrait-rim-glow pointer-events-none absolute top-0 left-1/2 z-0 h-[340px] w-[340px] -translate-x-1/2 sm:h-[440px] sm:w-[480px]"
+            />
+
+            {/* Layer 1 (Back): Giant muted editorial serif name behind head */}
+            <h1 className="font-serif-display animate-rise-delay-1 relative z-0 w-full select-none text-[58px] leading-[0.88] font-normal tracking-[-0.025em] sm:text-[98px] lg:text-[124px]">
+              <span className="block text-[#8c8c86]/90">{PROFILE.headlineLine1}</span>
+              <span className="sr-only"> {PROFILE.headlineLine2}</span>
+            </h1>
+
+            {/* Layer 2 (Middle): Real B&W cutout overlapping the baseline of "Praveen V." */}
+            <div className="animate-rise-delay-1 relative z-10 -mt-[34px] w-[225px] sm:-mt-[58px] sm:w-[290px] lg:-mt-[74px] lg:w-[330px]">
+              <img
+                src="/images/praveen-portrait-bw.png"
+                alt="Portrait of Praveen V"
+                draggable={false}
+                className="portrait-fade-mask pointer-events-none block h-auto w-full select-none object-contain"
+              />
+            </div>
+
+            {/* Layer 3 (Front): High-contrast typewriter cutting across the dark faded shirt */}
+            <div
+              aria-hidden="true"
+              className="font-serif-display animate-rise-delay-2 relative z-20 -mt-[56px] whitespace-nowrap text-[44px] leading-[1.0] font-normal tracking-[-0.02em] text-[#f4f4f2] drop-shadow-[0_6px_28px_rgba(0,0,0,0.92)] sm:-mt-[76px] sm:text-[78px] lg:-mt-[90px] lg:text-[92px]"
+            >
               <Typewriter phrases={HERO_PHRASES} />
-            </span>
-          </h1>
+            </div>
+          </div>
 
           {/* Concise single muted subtitle */}
-          <p className="animate-rise-delay-2 mt-6 max-w-[52ch] text-[14.5px] leading-[1.6] font-normal text-[#7f7f7a] sm:mt-7 sm:text-[15.5px]">
+          <p className="animate-rise-delay-2 relative z-20 mt-4 max-w-[50ch] text-[14px] leading-[1.6] font-normal text-[#82827c] sm:mt-5 sm:text-[15px]">
             Computer Science (AI &amp; ML) undergraduate in Chennai building privacy-first browser
             agents, deepfake detection, and fast web interfaces.
           </p>
 
           {/* Primary sage CTA + subtle charcoal button */}
-          <div className="animate-rise-delay-2 mt-9 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-3.5">
+          <div className="animate-rise-delay-2 relative z-20 mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-3.5">
             <button
               type="button"
               onClick={() => onNavigate('work')}
@@ -81,7 +106,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
           </div>
         </div>
 
-        {/* Restrained matte-obsidian artifact peeking gently from the bottom edge */}
+        {/* Restrained matte-obsidian artifact peeking gently below */}
         <HeroArtifact onClick={() => onSelectProject(PROJECTS[0])} />
       </section>
 

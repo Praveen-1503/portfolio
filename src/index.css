@@ -71,6 +71,22 @@
   mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
 }
 
+/* Seamless editorial fade for the B&W portrait cutout melting into pure black */
+.portrait-fade-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.4) 84%, transparent 100%);
+}
+
+/* Subtle studio rim backlight separating dark hair/shirt from pure #000 canvas */
+.portrait-rim-glow {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 42%,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(212, 238, 196, 0.025) 45%,
+    transparent 76%
+  );
+}
+
 /* Primary sage CTA soft aura */
 .cta-sage {
   background-color: var(--accent);
@@ -143,17 +159,123 @@
   }
 }
 
+/* Apple Liquid Glass floating navbar */
+.liquid-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.035) 38%,
+    rgba(16, 16, 18, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.65),
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.liquid-glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 1px 10px auto 10px;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.liquid-glass-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.11) 52%,
+    rgba(212, 238, 196, 0.12) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(212, 238, 196, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 460ms cubic-bezier(0.3, 1.24, 0.45, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+/* During press-and-slide scrubbing: instant finger tracking + magnified glass sheen */
+.liquid-glass-lens-active {
+  transition:
+    transform 45ms linear,
+    box-shadow 140ms ease,
+    border-color 140ms ease;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(212, 238, 196, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(212, 238, 196, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.liquid-glass-tooltip {
+  background: rgba(18, 18, 20, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Smooth cross-page exit + enter transition */
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(2px);
+    transform: translate3d(0, 14px, 0) scale(0.992);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
   }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.992);
+    filter: blur(3px);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-exit {
+  animation: pageExit 180ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 @keyframes modalReveal {
@@ -309,10 +431,6 @@
   animation: subtleRise 850ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
 }
 
-.animate-page-enter {
-  animation: pageEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .animate-modal-reveal {
   animation: modalReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -348,6 +466,7 @@
   .animate-rise-delay-2,
   .animate-rise-delay-3,
   .animate-page-enter,
+  .animate-page-exit,
   .animate-modal-reveal,
   .animate-pulse-dot,
   .animate-soft-float,

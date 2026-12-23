@@ -21,18 +21,40 @@ function getInitialPage(): PageId {
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(getInitialPage);
+  const [displayedPage, setDisplayedPage] = useState<PageId>(getInitialPage);
+  const [transitionStage, setTransitionStage] = useState<'enter' | 'exit'>('enter');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Two-phase silky transition so pages fade/blur out cleanly before the next page enters
+  const switchPage = useCallback(
+    (next: PageId) => {
+      if (next === displayedPage && transitionStage === 'enter') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      setActivePage(next);
+      setSelectedProject(null);
+      setTransitionStage('exit');
+
+      window.setTimeout(() => {
+        setDisplayedPage(next);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        setTransitionStage('enter');
+      }, 175);
+    },
+    [displayedPage, transitionStage]
+  );
 
   // Sync with browser back/forward buttons
   useEffect(() => {
     const onHashChange = () => {
-      setActivePage(getInitialPage());
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const next = getInitialPage();
+      switchPage(next);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [switchPage]);
 
   // Subtle top scroll-progress hairline
   useEffect(() => {
@@ -51,16 +73,18 @@ export default function App() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [activePage]);
+  }, [displayedPage]);
 
-  const navigate = useCallback((page: PageId) => {
-    if (window.location.hash !== `#${page}`) {
-      window.location.hash = page === 'home' ? '' : page;
-    }
-    setActivePage(page);
-    setSelectedProject(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigate = useCallback(
+    (page: PageId) => {
+      const targetHash = page === 'home' ? '' : `#${page}`;
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, '', targetHash || window.location.pathname);
+      }
+      switchPage(page);
+    },
+    [switchPage]
+  );
 
   return (
     <>
@@ -76,18 +100,23 @@ export default function App() {
 
         <FloatingNav activePage={activePage} onNavigate={navigate} />
 
-        <main key={activePage} className="animate-page-enter flex-1">
-          {activePage === 'home' && (
+        <main
+          key={displayedPage}
+          className={`flex-1 ${
+            transitionStage === 'exit' ? 'animate-page-exit' : 'animate-page-enter'
+          }`}
+        >
+          {displayedPage === 'home' && (
             <HomePage onNavigate={navigate} onSelectProject={setSelectedProject} />
           )}
-          {activePage === 'work' && <WorkPage onSelectProject={setSelectedProject} />}
-          {activePage === 'about' && <AboutPage onNavigate={navigate} />}
-          {activePage === 'resume' && <ResumePage />}
-          {activePage === 'contact' && <ContactPage />}
+          {displayedPage === 'work' && <WorkPage onSelectProject={setSelectedProject} />}
+          {displayedPage === 'about' && <AboutPage onNavigate={navigate} />}
+          {displayedPage === 'resume' && <ResumePage />}
+          {displayedPage === 'contact' && <ContactPage />}
         </main>
 
-        {/* Quiet shared footer */}
-        <footer className="mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3 border-t border-white/[0.07] px-5 py-7 text-[12px] text-[#5e5e59] sm:flex-row sm:px-8">
+        {/* Quiet shared footer with mobile bottom-nav clearance */}
+        <footer className="mx-auto flex w-full max-w-[920px] flex-col items-center justify-between gap-3 border-t border-white/[0.07] px-5 pt-7 pb-28 text-[12px] text-[#5e5e59] sm:flex-row sm:px-8 sm:pb-7">
           <div className="flex items-center gap-3">
             <span>
               © {new Date().getFullYear()} {PROFILE.name}

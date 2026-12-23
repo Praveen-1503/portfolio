@@ -7,7 +7,7 @@ export function ResumePage() {
   const [tone, setTone] = useState<'dark' | 'paper'>('dark');
 
   return (
-    <div className="mx-auto max-w-[920px] px-4 pt-32 pb-24 sm:px-8 sm:pt-40 sm:pb-28">
+    <div className="mx-auto max-w-[920px] px-4 pt-14 pb-16 sm:px-8 sm:pt-40 sm:pb-28">
       {/* Header + Controls */}
       <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-10 sm:flex-row sm:items-end">
         <div>

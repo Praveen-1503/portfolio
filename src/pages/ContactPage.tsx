@@ -23,7 +23,7 @@ export function ContactPage() {
   ].filter((item) => Boolean(item.href));
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-120px)] max-w-[720px] flex-col items-center justify-center px-5 pt-32 pb-20 text-center sm:px-8">
+    <div className="mx-auto flex min-h-[calc(100svh-140px)] max-w-[720px] flex-col items-center justify-center px-5 pt-14 pb-12 text-center sm:px-8 sm:pt-32 sm:pb-20">
       <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#0e0e0e] px-3.5 py-1.5">
         <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[#d4eec4]" />
         <span className="font-mono-meta text-[11px] text-[#a8a8a2]">

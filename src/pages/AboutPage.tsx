@@ -15,7 +15,7 @@ interface AboutPageProps {
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
-    <div className="mx-auto max-w-[920px] px-5 pt-32 pb-24 sm:px-8 sm:pt-40 sm:pb-28">
+    <div className="mx-auto max-w-[920px] px-5 pt-14 pb-16 sm:px-8 sm:pt-40 sm:pb-28">
       <div className="mb-12 sm:mb-16">
         <p className="font-mono-meta animate-rise mb-3 text-[11px] uppercase tracking-[0.14em] text-[#6d6d68]">
           About

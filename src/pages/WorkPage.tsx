@@ -18,7 +18,7 @@ export function WorkPage({ onSelectProject }: WorkPageProps) {
     filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.filterGroup === filter);
 
   return (
-    <div className="mx-auto max-w-[960px] px-5 pt-32 pb-24 sm:px-8 sm:pt-40 sm:pb-28">
+    <div className="mx-auto max-w-[960px] px-5 pt-14 pb-16 sm:px-8 sm:pt-40 sm:pb-28">
       {/* Page header */}
       <div className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
         <div>
